@@ -138,7 +138,7 @@ upstream  DISABLED (push)
 
 ## 0.5 Optional — Encrypt This Vault's Content (choose a privacy tier)
 
-> **⏳ PLANNED — the enabling tooling is not yet shipped.** This documents the *decision* you make at deploy time; the one-command `git-crypt` enablement lands in a future release. For now, deploy Tier 0 (private) and revisit when the tooling ships — or enable Tier 1 manually per [[spec.content-encryption]].
+> **✅ SHIPPED — the enabling tooling is available.** Run **`/encrypt-vault`** (or `1_agentic_config/scripts/enable-encryption.sh --tier {1|2}` directly) **before the first content commit** to enable Tier 1 (git-crypt) or Tier 2 (git-remote-gcrypt). The script derives owner/repo from `origin` and the key from `gpg`; the human-only steps (typed confirms, the pinentry push for Tier 2, and key backup) are called out in [[spec.content-encryption]].
 
 Content vaults hold your (potentially sensitive) notes. The **framework repo is never encrypted** — this is a per-*content-vault* choice, made **before the first content commit** (retrofitting onto plaintext history is a painful rewrite). Pick ONE tier:
 
