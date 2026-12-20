@@ -1,9 +1,18 @@
+---
+site: https://emojidb.org/
+---
+
 
 **References**: 
 	- Unicode’s **[Full Emoji List](https://unicode.org/emoji/charts/full-emoji-list.html)**. 
 	- UnicodePlus **[Character Groups](https://unicodeplus.com/)**
 
 ---
+
+The Bar:
+━━━━━━━━━━━━━━━━━━━━━  
+
+·   "The Dot", a clause separator
 
 —   The infamous em-dash
 §    A Section Marker
@@ -15,9 +24,9 @@
 🤔 for a puzzling question face
 
 ---
-- ideas:   →   💡   🧠   ✨
+- ideas:   →   💡   🧠   ✨ 🔝
 - questions →   ❓   🤔   🧐
-- arrows:   ⇒    ⤇    →
+- arrows:   ⇒    ⤇    →  ➡ 
 - `confused` → 😕  😵‍💫  🤨
 
 ## Emojis for Explorations:
@@ -137,6 +146,21 @@ For a UI label or an Obsidian section, I’d use:
 📦 Package or software module  
 🗃️ Archive or repository
 
+### Video & Audio 
+- 📹 video camera 
+- 🎬 movie/film 
+- ▶️ play · 
+- 🎞️ filmstrip.
+- 📺 old-style TV with an antenna. 
+- 🎦  Movie projector 
+- 🎥 Movie camera
+- 🎞️ Filmstrip / film frames
+- 📽️ Film projector
+- 🎬 Clapperboard / movies
+- 📺 TV screen
+- 🖥️ Computer screen
+- Copy together: 🎥 🎞️ 📽️ 🎬 📺 🖥️
+
 ### Useful combinations
 
 - 🛠️ **Tools**
@@ -153,9 +177,86 @@ For a UI label or an Obsidian section, I’d use:
 - 🛠️💻 **Developer tooling**
 - ⚙️🧩 **Configuration plugin**
 - 🤖🧰 **AI toolkit**
+- 📦 Collection (Package / chest-like box)
+
 
 For a general “tools” label, the clearest choices are **🛠️**, **🔧**, **🧰**, or **⚙️**.
 
+---
+
+## Projects
+
+Here are useful emoji options for labeling a **project**, depending on its type or status:
+
+### General project
+
+- 📁 Project / workspace
+- 🗂️ Organized project collection
+- 📌 Pinned priority project
+- 🧩 Component or initiative
+- 🏗️ Building something substantial
+- 🚀 Launch-oriented project
+- 🛠️ Development or hands-on work
+- 💡 Idea-stage project
+- 🎯 Goal-focused project
+- 📋 Planning and task tracking
+
+### Software and technical
+
+- 💻 Software project
+- 🧑‍💻 Coding work
+- ⚙️ Engineering / automation
+- 🔧 Maintenance or configuration
+- 🧪 Experiment / prototype
+- 🐛 Bug-fixing project
+- 🔒 Security project
+- ☁️ Cloud or infrastructure
+- 🗄️ Data / database work
+- 🗄️ Project Archive
+- 🤖 AI or agent project
+- 🌐 Web project
+- 🐧 Linux / self-hosting project
+
+### Project Status Markers
+
+| Status         | Emoji |
+| -------------- | ----- |
+| Idea / someday | 💡    |
+| Planning       | 🗺️   |
+| Active         | 🚧    |
+| In progress    | 🏃    |
+| Blocked        | 🚫    |
+| Waiting        | ⏳     |
+| Review         | 👀    |
+| Testing        | 🧪    |
+| Completed      | ✅     |
+| Archived       | 🗄️   |
+| Paused         | ⏸️    |
+| Cancelled      | ❌     |
+
+### Good Project Defaults
+
+For a general-purpose project folder or Obsidian note, I’d use one of these:
+
+- `📁 Project Name` — neutral and clear
+- `🏗️ Project Name` — building/creating
+- `🚀 Project Name` — ambitious or launch-focused
+- `🛠️ Project Name` — ongoing practical work
+- `🧩 Project Name` — a bounded initiative or component
+- `💻 Project Name` — software work
+- `🤖 Project Name` — AI-related work
+
+A compact naming convention could be:
+
+```
+🏗️ Active Projects
+💡 Project Ideas
+🚧 Current: Self-hosted Search
+✅ Completed Projects
+🗄️ Project Archive
+```
+
+---
 ### Contest: (Fighting or Boxing)
 
 Some combinations:
@@ -213,3 +314,95 @@ For a UI label or Obsidian note heading, I’d use:
 - `🎙️ Dictation`
 - `🎤 Voice Input`
 - `🗣️ Transcription`
+
+---
+
+## Frontend Design and UX/UI
+
+| Area                 | Emoji | Good for                                 |
+| -------------------- | ----- | ---------------------------------------- |
+| UI / interface       | 🖥️   | User interfaces, dashboards, web apps    |
+| Frontend development | 💻    | HTML/CSS/JavaScript, implementation work |
+| Web design           | 🌐    | Websites, browser-facing work            |
+| UX design            | 🎨    | Visual design, layouts, design systems   |
+| Prototyping          | 📐    | Wireframes, structure, responsive layout |
+| Components           | 🧩    | Design systems, reusable UI components   |
+| User flows           | 🔀    | Navigation, journeys, interaction flows  |
+| Accessibility        | ♿     | Inclusive and accessible interface work  |
+| Usability / testing  | 🔍    | UX research, audits, testing             |
+| Polish / refinement  | ✨     | Visual polish, micro-interactions        |
+| Mobile UI            | 📱    | Responsive and mobile-first design       |
+| Interaction          | 👆    | Touch, clicks, gestures, affordances     |
+
+## Good shorthand labels
+
+- **🎨 UI Design**
+- **🖼️ UI Curation**
+- 📦 UI Collection (Package / chest-like box)
+- **🖥️ Frontend**
+- **🌐 Web UI**
+- **🧩 Design System**
+- **📐 UX / Wireframes**
+- **🔀 User Flows**
+- **♿ Accessibility**
+- **✨ UI Polish**
+- **👆 Interaction Design**
+- **🔍 UX Research**
+
+For a compact Obsidian/project-folder convention, I’d use:
+
+```
+🎨 Design
+🖼️ Curation
+🖥️ Frontend
+🧩 Components
+📐 UX
+♿ A11y
+```
+
+If you want one emoji that broadly covers all three, **🎨** is the clearest for design/UX/UI, while **🖥️** is better when the emphasis is specifically frontend implementation.
+
+--- 
+
+## Knowledge Graph Networks
+
+|Emoji|Best meaning|Notes|
+|---|---|---|
+|🕸️|Interconnected network / web / graph|Probably the best visual stand-in for connected points|
+|🔗|Connection / relationship / link|Best for linking, associations, hyperlinks|
+|🌐|Global network / internet|Best for web, worldwide systems, or networking|
+|🛜|Wireless network / Wi‑Fi|Best for connectivity or network status|
+|📡|Signal / communications network|Satellite, radio, telemetry, transmission|
+|⚛️|Nodes around a center|Can suggest a conceptual network, though it literally denotes an atom|
+|💠|Connected structure / diamond node|More abstract and decorative|
+
+- **🕸️** — network graph, interconnected ideas, knowledge graph
+- **🕸️🔗** — linked-node network
+- **🌐🔗** — web/internet connections
+- **⚛️** — conceptual or semantic graph
+
+
+## Zodiac Signs
+
+ Why? because we noticed that Saggitarius ♐️ and Libra ♎️ can be cool-looking abstractions
+
+♈️ ♉️ ♊️ ♋️ ♌️ ♍️ ♎️ ♏️ ♐️ ♑️ ♒️ ♓️ ⛎
+
+Includes the 12 traditional zodiac signs plus **Ophiuchus** (⛎)
+
+
+| **Emoji** | Name        |
+| --------- | ----------- |
+| ♈️        | Aries       |
+| ♉️        | Taurus      |
+| ♊️        | Gemini      |
+| ♋️        | Cancer      |
+| ♌️        | Leo         |
+| ♍️        | Virgo       |
+| ♎️        | Libra       |
+| ♏️        | Scorpio     |
+| ♐️        | Sagittarius |
+| ♑️        | Capricorn   |
+| ♒️        | Aquarius    |
+| ♓️        | Pisces      |
+| ⛎         | Ophiuchus   |
