@@ -38,13 +38,29 @@ This **replaced the retired Local REST API / MCP server.** Attachment localizati
 Before doing anything else, in order:
 
 1. **Verify symlink integrity.** `readlink CLAUDE.md` should print `AGENTS.md` — confirm you're acting on the canonical schema, not a drifted copy. If it has become a regular file (it has happened — a copy silently replaces the symlink and the two diverge), do **not** overwrite it: `diff AGENTS.md CLAUDE.md`, migrate any content unique to `CLAUDE.md` into `AGENTS.md`, then restore the link with `ln -sf AGENTS.md CLAUDE.md`. Report the drift to the user either way.
-2. **Verify Obsidian CLI health.** Run a light command (e.g. `obsidian help`) to confirm the `obsidian` CLI reaches the running app. **On failure** — commonly `unable to find Obsidian` when Obsidian is installed as a Flatpak/Snap — first **self-heal the socket bridge**, then retry once:
+2. **Verify Obsidian CLI health.** Probe the CLI with a **retry** — its command set is served by the running app and loads *progressively* at startup, so a single early failure is **not** proof the socket is down. **Never treat one error as "down."**
    ```bash
-   [ -d "$HOME/.var/app/md.obsidian.Obsidian" ] && \
-     ln -sf "/run/user/$(id -u)/.flatpak/md.obsidian.Obsidian/xdg-run/.obsidian-cli.sock" \
-            "/run/user/$(id -u)/.obsidian-cli.sock" 2>/dev/null
+   probe() { obsidian vault info=name >/dev/null 2>&1; }
+   ok=""; for i in 1 2 3; do probe && { ok=1; break; }; sleep 2; done
    ```
-   (per [[setup.obsidian-tooling]]). If it **still** fails, **warn the user loudly and immediately.** The blast radius is narrow: only `lint`'s authoritative graph queries (`unresolved`/`orphans`/`backlinks`) are affected — and they fall back to best-effort grep — while ingest, query, and admin/config all work without it. This is a warning, not a hard stop.
+   - **If `ok`** → healthy; proceed.
+   - **If not `ok` AND in-sandbox (`[ -n "$FLATPAK_ID" ]`)** → **do NOT mutate `/run`; do NOT run `ln -sf`.** When the agent runs *inside* the Obsidian Flatpak (e.g. launched from the "Any AI CLI" plugin panel), `/run/user/$UID/.obsidian-cli.sock` **is** Obsidian's live socket — `ln -sf -f` deletes it, breaks the CLI for everyone, and re-breaks it on the next probe (self-perpetuating). Print the recourse block below and continue.
+   - **If not `ok` AND on the host (`[ -z "$FLATPAK_ID" ]`)** → self-heal the side-bridge (harmless on the host), then re-probe once:
+     ```bash
+     [ -d "$HOME/.var/app/md.obsidian.Obsidian" ] && \
+       ln -sf "/run/user/$(id -u)/.flatpak/md.obsidian.Obsidian/xdg-run/.obsidian-cli.sock" \
+              "/run/user/$(id -u)/.obsidian-cli.sock" 2>/dev/null
+     ```
+     If it **still** fails, print the recourse block and continue.
+
+   **Recourse block to print on failure** (a warning, not a hard stop — only `lint`'s authoritative graph queries `unresolved`/`orphans`/`backlinks` are affected and they fall back to best-effort grep, while ingest, query, and admin/config all work without it):
+   > ⚠ **Obsidian CLI unreachable — I will not auto-repair** (in-sandbox that risks destroying the live socket). To restore it:
+   > 1. If Obsidian is still loading, wait ~10s and ask me to re-check.
+   > 2. Else **Settings → General → Command line interface → toggle OFF then ON** (re-registers the socket).
+   > 3. Still failing? I can safely `rm` a *dead* symlink at the bind path (only if it is **not** a live socket), then you re-toggle.
+   > 4. Last resort: fully quit and relaunch Obsidian (closes the plugin panel).
+
+   **Safety invariant:** never write to the socket path if it is a live socket; only `rm` it if it is a dead symlink; **never run the bridge `ln -sf` from inside the sandbox** (per [[setup.obsidian-tooling]]).
 3. **Restore context.** Read the last 10 entries of the current month's log (`1_agentic_config/logs/YYYY-MM.md`; if it's early in the month with fewer than 10 entries, also read the tail of the previous month's file). The hub note `1_agentic_config/logs/_agent_logs.md` indexes every monthly log file. For cross-session working state (as opposed to the KB log), the **`/resume`** command loads the durable handoff from `_dev/`; write one at a clean stopping point with **`/handoff`**.
 
 ---

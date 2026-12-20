@@ -51,9 +51,13 @@ obsidian backlinks file="<some note>"    # authoritative backlinks
 ```
 
 - To activate it **now** without logging out, run that same `ln -sf` line once in your shell.
-- The wiki agent's **startup check self-heals this symlink**, so a fresh Claude session re-establishes it if it ever goes missing (belt-and-suspenders with the `~/.profile` line).
+- The wiki agent's **startup check self-heals this symlink — but ONLY on the host** (`$FLATPAK_ID` unset); see the two-context warning below. It's belt-and-suspenders with the `~/.profile` line for a host terminal.
 - **Snap** uses a different run-dir path — adjust the source path accordingly.
 - A **native** (non-Flatpak/Snap) Obsidian needs **none** of this: its socket lands at the standard `$XDG_RUNTIME_DIR` path, so the CLI just works. This is the simplest path if you don't need the sandbox. Full rationale for the sandbox quirk: [[HISTORY.explored-and-retired]].
+
+> **⚠ Two execution contexts — the bridge is a HOST-ONLY repair.** The command above is written for an agent in a **host** terminal, where `/run/user/$UID/.obsidian-cli.sock` is a *side path* and the symlink is harmless. An agent running **inside** the Obsidian Flatpak sandbox (e.g. launched from the "Any AI CLI" plugin's terminal panel) sees a different `/run/user/$UID` — there that path **is Obsidian's own live socket**, so `ln -sf -f` **destroys it** and leaves a self-referential dead link, breaking the CLI for everyone until Obsidian is restarted (and re-breaking it on the next probe). **Never run the bridge `ln -sf` from inside the sandbox.** The agent's startup check (`AGENTS.md` step 2) branches on `$FLATPAK_ID` for exactly this reason: in-sandbox it waits, retries, and *reports* — it never mutates `/run`. Safety invariant: *write to the socket path only if it is not a live socket; `rm` only a dead symlink; never bridge from inside the sandbox.*
+>
+> **Path caveat:** the hard-coded `…/.flatpak/md.obsidian.Obsidian/xdg-run/…` source assumes a single, named instance dir. Some Flatpak versions instead use **numeric** instance dirs (`/run/user/$UID/.flatpak/<numeric-instance>/…`). If the bridge can't find the socket, locate it with `find /run/user/$(id -u)/.flatpak -name .obsidian-cli.sock -type s 2>/dev/null` and point the symlink at whatever that returns.
 
 **For the wiki agent to use the CLI:** launch `claude` from a shell that already has `obsidian` on `PATH` (i.e. after the `~/.local/bin` PATH entry — see `~/.profile`). The agent's shells inherit **Claude's launch-time `PATH`**, so a Claude session started *before* the CLI was installed won't see `obsidian` until it's relaunched from a PATH-correct shell. (Fallback: the agent can always call the absolute path `~/.local/bin/obsidian`.)
 
