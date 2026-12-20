@@ -66,6 +66,28 @@ defuddle parse https://example.com --md   # verify
 
 ---
 
+## Optional — in-pane AI terminal (run the agent inside Obsidian)
+
+**Not shipped. Install it yourself, per machine, if you want it.** This runs your AI coding CLI (e.g. Claude Code) in a terminal pane *inside* Obsidian, so you stop alt-tabbing between the editor and a separate terminal. It is a **curator-ergonomics** add-on — host-UX, like the `~/.claude/` statusline in [[setup.claude-code-UX]] — **not** knowledge-base machinery, so it is deliberately **kept out of the vendored plugin set** above. Why it is *not* vendored:
+
+- **One upstream, all-or-nothing.** Every vault *and the public template* pull from a single framework upstream, so vendoring it would enable a **shell-exec, arbitrary-CLI, Obsidian-unreviewed** plugin by default for *every* downstream clone — a trust/governance posture not to impose on others.
+- **Nothing useful would travel anyway.** The per-machine config (launch command, runtimes) lives in the gitignored `data.json`, and the plugin writes machine/ABI-specific PTY helpers on first run — only three static files would ship, and you'd still trust-enable + configure per vault.
+- **Host-UX doesn't travel** (same rule as [[setup.claude-code-UX]] and the `~/.claude/` setup).
+
+### Recommended plugin: **Any AI CLI**
+[`blamouche/obsidian-any-ai-code`](https://github.com/blamouche/obsidian-any-ai-code) — **MIT**, desktop-only. Chosen over the alternatives (Agent Terminal, Claude Code Terminal, Termy, …) on **maturity** (actively maintained, far more adoption) and **supply chain**: it drops *readable* PTY helper scripts and uses `npm install node-pty` (Microsoft's real package, via npm) rather than fetching an author-built binary that is only hash-checked against the same author's own value. **Avoid the "bridge / IDE" plugins** (Agent MCP, Claude Code IDE, Code Workbench, …): they reintroduce the MCP / editor-bridge path this project deliberately retired ([[HISTORY.explored-and-retired]]).
+
+### Install (per machine)
+1. **Verify prerequisites** (a normal terminal): `node -v` (any current LTS — no minimum is documented) · `npm -v` · `python3 --version` (PTY fallback) · `claude --version` **and** `which claude` (note the absolute path — step 3 may need it).
+2. **Install the plugin:** Settings → **Community plugins** → turn off Restricted Mode (**Turn on community plugins**) → **Browse** → search **`Any AI CLI`** → Install → Enable.
+3. **Point it at your `claude`:** Settings → **Any AI CLI** → the **Claude** runtime → **Launch command**. Claude is a preset (`claude`), but if your `claude` is **nvm-managed** or otherwise off Obsidian's process PATH, set either the absolute path (e.g. `/home/<you>/.nvm/.../bin/claude`) or — more robust across nvm upgrades — `bash -lc 'claude'` (a login shell that sources your profile/nvm). This is the documented fix for `command not found: claude`.
+4. **Use it:** click the **bot ribbon icon** (or command palette → *Open panel*) → **New session** → **Claude**. First start writes `pty-proxy.js` / `pty-bridge.py` into the plugin folder (expected, not an error). The CLI runs with the **vault as cwd**, and Obsidian hot-reloads the agent's edits.
+   - *Degraded terminal / want native fidelity?* Optionally build the native backend: `npm install --omit=dev` inside `<vault>/.obsidian/plugins/any-ai-cli/`. Skipping it is fine — the plugin falls back (node-pty → python3 → pipe → `script`).
+
+> **Trust note.** Any community terminal plugin has shell-exec + filesystem access. On an encrypted (Tier-1/2) vault especially, vet it before enabling. (A fuller evaluation with the rejected alternatives lives in the framework's dev notes, `_dev/DESIGN.obsidian-ai-terminal-plugins.md` — present in the dev repo, not in a vault clone.)
+
+---
+
 ## Attachments — handled directly (no Obsidian command)
 
 Web clips often carry **remote** images. During ingest the agent **localizes them itself** — fetch → save into `2_using_timeline/YYYY/MM/assets/` → rewrite links to `![[local]]` — via the localizer in `1_agentic_config/scripts/`. Headless, deterministic, needs no Obsidian running. This deliberately replaces the old MCP "Download attachments" command, which could only run through an interactive GUI modal. Full rationale: [[HISTORY.explored-and-retired]].
